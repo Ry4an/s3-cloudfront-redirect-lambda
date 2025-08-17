@@ -21,7 +21,7 @@ exports.handler = (event, context, callback) => {
         { before: /^\/unblog\/threads.html$/,
           after: "/unblog/" },
         { before: /^\/unblog\/RecentChanges$/,
-          after: "/unblog/atom.atom" },
+          after: "/unblog/rss.xml" },
         { before: /^\/rss.xml$/,
           after: "/unblog/rss.xml" },
         { before: /^\/unblog\/atom\/?$/,
