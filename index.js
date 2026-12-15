@@ -5,6 +5,7 @@ exports.handler = (event, context, callback) => {
     const INDEX_DOCUMENT = "index.html";
     const PREFERRED_HOST = "ry4an.org";
     const host = request.headers.host[0].value;
+    const query = request.querystring ? "?" + request.querystring : "";
     const path = require("path");
     const parsed_path = path.parse(request.uri);
     const REPLACEMENTS = [
@@ -26,13 +27,13 @@ exports.handler = (event, context, callback) => {
           after: "/unblog/rss.xml" },
         { before: /^\/unblog\/atom\/?$/,
           after: "/unblog/rss.xml" },
-        { before: /^\/unblog\/atom.atom/,
+        { before: /^\/unblog\/atom.atom.*/,
           after: "/unblog/rss.xml" },
         { before: /^\/resume\/?$/,
           after: "/unblog/resume/" },
         { before: /^\/resume\/index.html$/,
           after: "/unblog/resume/" },
-        { before: /^\/resume\/skills-and-chronology.txt/,
+        { before: /^\/resume\/skills-and-chronology.txt.*/,
           after: "/unblog/resume/" },
         { before: /^\/pepermail\/unblog.*$/,
           after: "/unblog/" },
@@ -80,21 +81,7 @@ exports.handler = (event, context, callback) => {
             break;
         }
     }
-    if (host != PREFERRED_HOST) {
-        const hostResponse = {
-            status: "301",
-            statusDescription: "Moved Permanently",
-            headers: {
-                location: [{
-                    key: "Location",
-                    value: "https://" + PREFERRED_HOST + request.uri
-                }]
-            }
-        };
-        console.log("Canonicalize host: ", JSON.stringify(request),
-                    "Response: ", JSON.stringify(hostResponse));
-        callback(null, hostResponse);
-    } else if (changed) {  // REPLACEMENTS match
+    if (changed) {  // REPLACEMENTS match
         if (replacementResult.charAt(0) == "/") {
             replacementResult = "https://" + PREFERRED_HOST + replacementResult;
         }
@@ -104,13 +91,27 @@ exports.handler = (event, context, callback) => {
             headers: {
                 location: [{
                     key: "Location",
-                    value: replacementResult
+                    value: replacementResult + query
                 }]
             }
         };
         console.log("Replacement: ", JSON.stringify(request),
                     "Response: ", JSON.stringify(replacementResponse));
         callback(null, replacementResponse);
+    } else if (host != PREFERRED_HOST) {
+        const hostResponse = {
+            status: "301",
+            statusDescription: "Moved Permanently",
+            headers: {
+                location: [{
+                    key: "Location",
+                    value: "https://" + PREFERRED_HOST + request.uri + query
+                }]
+            }
+        };
+        console.log("Canonicalize host: ", JSON.stringify(request),
+                    "Response: ", JSON.stringify(hostResponse));
+        callback(null, hostResponse);
     } else if (request.uri.substr(-1) === "/") { // directory request
         // append index.html and continue request
         request.uri += INDEX_DOCUMENT;
@@ -123,7 +124,7 @@ exports.handler = (event, context, callback) => {
             headers: {
                 location: [{
                     key: "Location",
-                    value: "https://" + PREFERRED_HOST + request.uri + "/"
+                    value: "https://" + PREFERRED_HOST + request.uri + "/" + query
                 }]
             }
         };
