@@ -1,12 +1,13 @@
 "use strict";
 
-exports.handler = (event, context, callback) => {
+const path = require("path");
+
+exports.handler = async (event) => {
     const request = event.Records[0].cf.request;
     const INDEX_DOCUMENT = "index.html";
     const PREFERRED_HOST = "ry4an.org";
     const host = request.headers.host[0].value;
     const query = request.querystring ? "?" + request.querystring : "";
-    const path = require("path");
     const parsed_path = path.parse(request.uri);
     const REPLACEMENTS = [
         { before: /^\/unblog\/UnBlog\/(\d\d\d\d-\d\d-\d\d).*/,
@@ -97,7 +98,7 @@ exports.handler = (event, context, callback) => {
         };
         console.log("Replacement: ", JSON.stringify(request),
                     "Response: ", JSON.stringify(replacementResponse));
-        callback(null, replacementResponse);
+        return replacementResponse;
     } else if (host != PREFERRED_HOST) {
         const hostResponse = {
             status: "301",
@@ -111,12 +112,12 @@ exports.handler = (event, context, callback) => {
         };
         console.log("Canonicalize host: ", JSON.stringify(request),
                     "Response: ", JSON.stringify(hostResponse));
-        callback(null, hostResponse);
-    } else if (request.uri.substr(-1) === "/") { // directory request
+        return hostResponse;
+    } else if (request.uri.endsWith("/")) { // directory request
         // append index.html and continue request
         request.uri += INDEX_DOCUMENT;
         console.log("Added index document: ", JSON.stringify(request));
-        callback(null, request);
+        return request;
     } else if (parsed_path.ext === "") { // no file extension
         const dirResponse = {
             status: "301",
@@ -130,10 +131,10 @@ exports.handler = (event, context, callback) => {
         };
         console.log("Append trailing slash: ", JSON.stringify(request),
                     "Response: ", JSON.stringify(dirResponse));
-        callback(null, dirResponse);
+        return dirResponse;
     } else {
         console.log("No Change: ", JSON.stringify(request));
-        callback(null, request); // no change
+        return request; // no change
     }
 };
 
