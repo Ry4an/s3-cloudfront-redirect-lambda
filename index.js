@@ -2,6 +2,30 @@
 
 const path = require("path");
 
+const GONE_PAGE_URL = "https://ry4an.org/unblog/gone/";
+const GONE_FALLBACK_BODY = "<!DOCTYPE html><html><head><title>410 Gone</title></head>" +
+    "<body><h1>410 Gone</h1><p>The page you're trying to reach has been " +
+    "intentionally removed.</p><p><a href=\"https://ry4an.org/unblog/\">Ry4an's Unblog</a>" +
+    "</p></body></html>";
+// Cached across invocations in the same container.
+let goneBodyCache = null;
+
+async function goneBody() {
+    if (goneBodyCache === null) {
+        try {
+            const res = await fetch(GONE_PAGE_URL, { signal: AbortSignal.timeout(2000) });
+            if (!res.ok) {
+                throw new Error("status " + res.status);
+            }
+            goneBodyCache = await res.text();
+        } catch (err) {
+            console.log("Gone page fetch failed, using fallback: ", String(err));
+            return GONE_FALLBACK_BODY;
+        }
+    }
+    return goneBodyCache;
+}
+
 exports.handler = async (event) => {
     const request = event.Records[0].cf.request;
     const INDEX_DOCUMENT = "index.html";
@@ -77,13 +101,29 @@ exports.handler = async (event) => {
           after: "https://hglab.io/ry4an/resume" },
         { before: /^\/hg\/unblog.*/,
           after: "https://github.com/Ry4an/unblog" },
-        { before: /^\/hg\/dotfiles.*/,
-          after: "/unblog/gone/" },
-        { before: /^\/hg\/ad2kinesis.*/,
-          after: "/unblog/gone/" },
         { before: /^\/hg\/calendarboard.*/,
           after: "https://github.com/Ry4an/calendarboard" }
     ];
+    // Intentionally removed content: answer 410 with the gone page as the body.
+    const GONE = [
+        /^\/hg\/dotfiles.*/,
+        /^\/hg\/ad2kinesis.*/
+    ];
+    if (GONE.some((pattern) => pattern.test(request.uri))) {
+        const goneResponse = {
+            status: "410",
+            statusDescription: "Gone",
+            headers: {
+                "content-type": [{
+                    key: "Content-Type",
+                    value: "text/html; charset=utf-8"
+                }]
+            },
+            body: await goneBody()
+        };
+        console.log("Gone: ", JSON.stringify(request));
+        return goneResponse;
+    }
     let changed = false;
     let replacementResult = null;
     for (let replacement of REPLACEMENTS) {
