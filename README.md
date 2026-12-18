@@ -42,3 +42,17 @@ previous version's ARN.
 
 The handler in [index.js](index.js) is `async` and returns its response;
 Node.js 24+ runtimes no longer support callback-style handlers.
+
+# Test events
+
+[test-events.json](test-events.json) holds the function's shareable Lambda
+console test events, keyed by name, one per code path in
+[index.js](index.js). They also live in the `lambda-testevent-schemas`
+EventBridge registry (us-east-1), which is where the console reads them from.
+
+To run one against a published version from the command line:
+
+    jq '.publicDo410Gone' test-events.json > /tmp/event.json
+    aws --region us-east-1 lambda invoke --function-name ry4anorgRedirects:14 \
+      --cli-binary-format raw-in-base64-out --payload fileb:///tmp/event.json \
+      /dev/stdout

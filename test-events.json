@@ -1,0 +1,319 @@
+{
+  "publicBadHostKeepsQuery": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test",
+            "querystring": "a=1",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "d123.cf.net"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicBadHostRedirectSingleHop": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/resume",
+            "querystring": "",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "www.ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCommitRedirect": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/hg/resume/rev/ff9382f7691f",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicDo410Gone": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/hg/dotfiles",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicFilePassThrough": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test.html",
+            "querystring": "",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicGetTestBadHost": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "d123.cf.net"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicGetTestNeedsSlash": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicNeedIndexDoc": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test/",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicNeedsSlashKeepsQuery": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/test",
+            "querystring": "a=1",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicRedirectKeepsQuery": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/resume",
+            "querystring": "utm_source=test&a=1",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicRedirectMatch": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/unblog/UnBlog/9999-99-99thisallgoesaway",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicRepositoryRedirect": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/hg/resume",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicUrlShortener": {
+    "Records": [
+      {
+        "cf": {
+          "config": {
+            "distributionId": "EXAMPLE"
+          },
+          "request": {
+            "uri": "/s/theslug",
+            "method": "GET",
+            "clientIp": "2001:cdba::3257:9652",
+            "headers": {
+              "host": [
+                {
+                  "key": "Host",
+                  "value": "ry4an.org"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
